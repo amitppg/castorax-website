@@ -83,6 +83,27 @@ header nav ul { justify-content: center; }
 header nav .brand img { display:block; height:56px; width:auto; max-width:150px; object-fit:contain; }
 @media (max-width: 900px) { header nav .brand img { height:54px; } }
 .catalog .card{padding:14px;overflow:hidden}.catalog-product-image{display:block;width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:14px;background:#f2f7f3}
+
+/* Keep breadcrumbs readable; the header nav also styles links white. */
+main nav[aria-label="Breadcrumb"] {
+  max-width: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: block;
+  color: #5b665f;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+main nav[aria-label="Breadcrumb"] a {
+  color: #1a5f3f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+main nav[aria-label="Breadcrumb"] a:hover,
+main nav[aria-label="Breadcrumb"] a:focus-visible {
+  color: #104a30;
+}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://castorax.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://castorax.com/products.html"}]}</script>
 </head>
 <body><header><nav aria-label="Main navigation"><a class="brand" href="/" aria-label="Castorax home"><img src="/image/brand_logo.webp" alt="Castorax - Medicinal Oils"></a><ul><li><a href="/">Home</a></li><li><a href="/#about">About</a></li><li><a href="/products.html">Products</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/#quote">Request quote</a></li></ul></nav></header>
