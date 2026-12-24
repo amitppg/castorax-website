@@ -220,6 +220,7 @@ header nav .nav-links { justify-content: center; }
   header nav .nav-links { justify-content: center; }
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://castorax.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://castorax.com/blog.html"}]}</script>
 </head>
 <body>
 
@@ -237,6 +238,7 @@ header nav .nav-links { justify-content: center; }
         </ul>
     </nav>
 </header>
+<nav aria-label="Breadcrumb" class="breadcrumb" style="display:block"><a href="/">Home</a> / Blog</nav>
 
 <!-- ══ BLOG LIST PAGE ══ -->
 <div id="blog" class="page active">
@@ -585,7 +587,7 @@ function showPost(postId) {
     document.getElementById('postContent').innerHTML = `
         <a href="#" onclick="showPage('blog');return false;" class="back-btn">← Back to Blog</a>
         <span class="blog-category">${post.category}</span>
-        <h1>${post.title}</h1>
+        <h2>${post.title}</h2>
         <div class="post-meta">
             <span>📅 ${post.date}</span>
             <span>✍️ Simmi Enterprises (Castorax)</span>
