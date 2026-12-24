@@ -70,19 +70,22 @@ Create a separate post for the company page:
 
 Return one record for the Blog & Resources listing:
 
-```json
+```js
 {
-  "title": "",
-  "slug": "",
-  "category": "",
-  "publishedDate": "YYYY-MM-DD",
-  "excerpt": "",
-  "image": "",
-  "imageAlt": "",
-  "metaDescription": "",
-  "canonicalUrl": ""
+  id: "short-post-id",
+  url: "/blog/short-post-slug.html",
+  title: "Article title",
+  category: "Category",
+  date: "YYYY-MM-DD",
+  excerpt: "Short listing summary.",
+  image: "/image/blog-image.webp",
+  imageAlt: "Accurate description of the image",
+  keywords: "primary phrase, related phrase",
+  metaDescription: "Unique summary for this article."
 }
 ```
+
+The Blog page accepts `url` for a standalone article page. Older entries without `url` keep using the existing legacy article view. For each new post, add the generated listing record to the `blogPosts` array in `blog.html` and add the generated standalone file at the matching `/blog/<slug>.html` path.
 
 ## Final review checklist
 
@@ -92,3 +95,12 @@ Return one record for the Blog & Resources listing:
 - Is the LinkedIn version shorter and meaningfully adapted?
 - Do the canonical URL, internal links, and listing record match?
 - Has the article been reviewed by Simmi Enterprises before publication?
+
+
+## Copy-and-paste prompt for any GPT account
+
+Use the request brief and accuracy rules above, then ask the GPT to:
+
+> Create a professional Castorax content pack using only the supplied brief and verified facts. Return four clearly separated deliverables: (1) a complete standalone HTML article for `/blog/<slug>.html`, with responsive styling consistent with the Castorax green and white website, one H1, unique SEO title and meta description, canonical URL, breadcrumb, publication date, Article structured data, internal product/supply links, and a quote CTA; (2) one JavaScript listing object matching the schema above, with `url` pointing to that article; (3) a LinkedIn company-page post that is shorter than the article, shares one practical takeaway, and links to the canonical article; (4) a source list for factual claims. Keep it readable and buyer-focused. Do not invent specifications, credentials, stock, delivery promises, customers, market numbers, or health and efficacy claims. Mark gaps as `[Confirm with Simmi Enterprises]`. Do not include instructions or commentary inside the HTML output.
+
+This workflow does not depend on Custom GPTs, API access, or a particular ChatGPT account. A generated article can be reviewed before it is added to the website; the LinkedIn text can be posted manually from the company page.

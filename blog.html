@@ -76,7 +76,7 @@
 
         /* ── BLOG GRID ── */
         .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:2rem;margin-top:2rem;}
-        .blog-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.1);transition:all .3s;cursor:pointer;}
+        .blog-card{display:block;background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.1);transition:all .3s;cursor:pointer;color:inherit;text-decoration:none;}
         .blog-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.2);}
         .blog-image{width:100%;height:200px;background:linear-gradient(135deg,#d4f1e3,#a8d5ba);display:flex;align-items:center;justify-content:center;font-size:3rem;}
         .blog-content{padding:1.5rem;}
@@ -219,6 +219,11 @@ header nav .nav-links { justify-content: center; }
   header nav .logo img { height: 54px; }
   header nav .nav-links { justify-content: center; }
 }
+
+        .blog-card:focus-visible{outline:3px solid #d99e42;outline-offset:3px}
+        .blog-cover{display:block;width:100%;height:200px;object-fit:cover;background:#edf4ef}
+        nav.breadcrumb{max-width:1200px;margin:0 auto;padding:12px 22px;color:#5b665f}
+        nav.breadcrumb a{color:#1a5f3f;text-decoration:underline}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://castorax.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://castorax.com/blog.html"}]}</script>
 </head>
@@ -244,7 +249,7 @@ header nav .nav-links { justify-content: center; }
 <div id="blog" class="page active">
     <section class="blog-hero">
         <h1>Castorax Blog</h1>
-        <p>Expert insights on castor oil, pharmaceutical applications &amp; industry trends</p>
+        <p>Practical sourcing, grade and specification guidance for castor oil and selected specialty oils.</p>
     </section>
     <div class="container">
         <h2 style="color:#1a5f3f;margin-bottom:2rem;font-size:2rem;">Latest Articles</h2>
@@ -265,7 +270,7 @@ header nav .nav-links { justify-content: center; }
 </div>
 
 <footer>
-    <p>&copy; 2024 Castorax - Simmi Enterprises | <a href="https://castorax.com">Back to Main Site</a></p>
+    <p>&copy; <span id="copyrightYear">2026</span> Simmi Enterprises · Castorax brand | <a href="/">Back to Main Site</a></p>
 </footer>
 
 <script>
@@ -558,18 +563,23 @@ function resetSEO() {
 // ══════════════════════════════════════════════════════════════════════
 function generateBlogGrid() {
     const grid = document.getElementById('blogGrid');
-    grid.innerHTML = blogPosts.map(post => `
-        <div class="blog-card" onclick="showPost('${post.id}')">
-            <div class="blog-image">${post.image}</div>
+    grid.innerHTML = blogPosts.map(post => {
+        const articleUrl = post.url || ('?post=' + encodeURIComponent(post.id));
+        const imageMarkup = post.imageAlt
+            ? `<img class="blog-cover" src="${post.image}" alt="${post.imageAlt}" loading="lazy" decoding="async">`
+            : `<div class="blog-image" aria-hidden="true">${post.image || '📄'}</div>`;
+        return `
+        <a class="blog-card" href="${articleUrl}" aria-label="Read ${post.title}">
+            ${imageMarkup}
             <div class="blog-content">
                 <span class="blog-category">${post.category}</span>
-                <div class="blog-date">📅 ${post.date}</div>
+                <div class="blog-date"><time>${post.date}</time></div>
                 <h3>${post.title}</h3>
                 <p class="blog-excerpt">${post.excerpt}</p>
-                <a href="#" class="read-more" onclick="showPost('${post.id}');return false;">Read More →</a>
+                <span class="read-more">Read Article →</span>
             </div>
-        </div>
-    `).join('');
+        </a>`;
+    }).join('');
 }
 
 function showPost(postId) {
@@ -633,6 +643,8 @@ function copyLink(url) {
 }
 
 window.addEventListener('load', function() {
+    const year = document.getElementById('copyrightYear');
+    if (year) year.textContent = new Date().getFullYear();
     generateBlogGrid();
     const urlParams = new URLSearchParams(window.location.search);
     const postId = urlParams.get('post');
